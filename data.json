@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-21 14:50",
+  "updatedAt": "2026-11-22 07:46",
   "items": [
     {
       "group": "股市指數",
@@ -16,9 +16,9 @@
       "name": "中國A50",
       "symbol": "XIN9.FGI",
       "price": 12777.46,
-      "previousClose": 12781.28,
-      "change": -3.820000000001528,
-      "changePercent": -0.02988746041086282,
+      "previousClose": 12781.3,
+      "change": -3.8400000000001455,
+      "changePercent": -0.03004389224883342,
       "currency": "CNY"
     },
     {
@@ -115,10 +115,10 @@
       "group": "匯率",
       "name": "比特幣",
       "symbol": "BTC-USD",
-      "price": 57509.37,
+      "price": 60120.09,
       "previousClose": 58802.6,
-      "change": -1293.229999999996,
-      "changePercent": -2.199273501511831,
+      "change": 1317.489999999998,
+      "changePercent": 2.240530180638268,
       "currency": "USD"
     }
   ]
