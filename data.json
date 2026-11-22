@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-22 07:46",
+  "updatedAt": "2026-11-23 07:12",
   "items": [
     {
       "group": "股市指數",
@@ -26,9 +26,9 @@
       "name": "小道瓊",
       "symbol": "YM=F",
       "price": 48216.0,
-      "previousClose": 49180.0,
-      "change": -964.0,
-      "changePercent": -1.9601464009760066,
+      "previousClose": 48216.0,
+      "change": 0.0,
+      "changePercent": 0.0,
       "currency": "USD"
     },
     {
@@ -36,9 +36,9 @@
       "name": "小那斯達克",
       "symbol": "NQ=F",
       "price": 25126.5,
-      "previousClose": 26600.25,
-      "change": -1473.75,
-      "changePercent": -5.540361462768207,
+      "previousClose": 25126.5,
+      "change": 0.0,
+      "changePercent": 0.0,
       "currency": "USD"
     },
     {
@@ -66,9 +66,9 @@
       "name": "黃金",
       "symbol": "GC=F",
       "price": 3515.4,
-      "previousClose": 3685.5,
-      "change": -170.0999999999999,
-      "changePercent": -4.615384615384613,
+      "previousClose": 3515.4,
+      "change": 0.0,
+      "changePercent": 0.0,
       "currency": "USD"
     },
     {
@@ -76,49 +76,49 @@
       "name": "輕原油",
       "symbol": "CL=F",
       "price": 83.41,
-      "previousClose": 82.44,
-      "change": 0.9699999999999989,
-      "changePercent": 1.1766132945172232,
+      "previousClose": 83.41,
+      "change": 0.0,
+      "changePercent": 0.0,
       "currency": "USD"
     },
     {
       "group": "匯率",
       "name": "美元",
       "symbol": "TWD=X",
-      "price": 32.958,
+      "price": 32.956,
       "previousClose": 32.947,
-      "change": 0.01099999999999568,
-      "changePercent": 0.03338695480619079,
+      "change": 0.009000000000000341,
+      "changePercent": 0.027316599386895134,
       "currency": "TWD"
     },
     {
       "group": "匯率",
       "name": "歐元",
       "symbol": "EURTWD=X",
-      "price": 36.189,
+      "price": 36.202,
       "previousClose": 36.178,
-      "change": 0.011000000000002785,
-      "changePercent": 0.03040521864117084,
+      "change": 0.02400000000000091,
+      "changePercent": 0.06633865885344936,
       "currency": "TWD"
     },
     {
       "group": "匯率",
       "name": "人民幣",
       "symbol": "CNYTWD=X",
-      "price": 4.943,
+      "price": 4.9441,
       "previousClose": 4.9569,
-      "change": -0.013900000000000468,
-      "changePercent": -0.28041719623152506,
+      "change": -0.012800000000000367,
+      "changePercent": -0.25822590732111533,
       "currency": "TWD"
     },
     {
       "group": "匯率",
       "name": "比特幣",
       "symbol": "BTC-USD",
-      "price": 60120.09,
-      "previousClose": 58802.6,
-      "change": 1317.489999999998,
-      "changePercent": 2.240530180638268,
+      "price": 60789.28,
+      "previousClose": 60093.008,
+      "change": 696.2719999999972,
+      "changePercent": 1.1586572600925504,
       "currency": "USD"
     }
   ]
