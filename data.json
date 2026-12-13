@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-13 02:02",
+  "updatedAt": "2026-12-13 09:53",
   "items": [
     {
       "group": "股市指數",
@@ -115,10 +115,10 @@
       "group": "匯率",
       "name": "比特幣",
       "symbol": "BTC-USD",
-      "price": 47901.09,
-      "previousClose": 46934.47,
-      "change": 966.6199999999953,
-      "changePercent": 2.0595097803384066,
+      "price": 47800.97,
+      "previousClose": 47601.47,
+      "change": 199.5,
+      "changePercent": 0.4191047041194316,
       "currency": "USD"
     }
   ]
