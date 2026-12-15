@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>你這輩子會賺多少？最後留下多少？｜一輩子薪水試算</title>
+<meta name="description" content="輸入年齡、年薪、調薪和每月存款，30 秒算出你這輩子會賺多少、最後留下多少。所有計算都在你的手機上完成，不上傳任何資料。">
+<meta property="og:title" content="你這輩子會賺多少？最後留下多少？">
+<meta property="og:description" content="填 5 格，30 秒算出來。">
+<meta name="theme-color" content="#0E1813">
+<style>
+  :root{
+    --bg:#0E1813; --bg2:#16241B; --line:#2C4232;
+    --cream:#F0E9DC; --muted:#A9B3A6; --gold:#E7C984; --gold2:#C9A45C; --ink:#1E150C; --red:#E8957A;
+    --serif:"Songti TC","STSongti-TC-Bold","Noto Serif TC","Source Han Serif TC","Noto Serif CJK TC",serif;
+    --sans:-apple-system,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--cream);font-family:var(--sans);-webkit-text-size-adjust:100%}
+  body{min-height:100vh;background:
+      radial-gradient(120% 60% at 50% 0%, #22382A 0%, transparent 60%),
+      linear-gradient(180deg,var(--bg2) 0%,var(--bg) 55%)}
+  main{max-width:480px;margin:0 auto;padding:28px 20px 40px}
+  .eyebrow{font-size:13px;letter-spacing:.2em;color:var(--gold2);text-align:center;margin:8px 0 10px}
+  h1{font-family:var(--serif);font-weight:700;font-size:34px;line-height:1.3;text-align:center;margin:0 0 8px}
+  h1 em{font-style:normal;color:var(--gold)}
+  .lead{color:var(--muted);text-align:center;font-size:15px;line-height:1.7;margin:0 0 24px}
+
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,.015));border:1px solid var(--line);border-radius:20px;padding:20px 18px}
+  .field{padding:14px 0;border-bottom:1px dashed var(--line)}
+  .field:last-child{border-bottom:0}
+  .row{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  label{font-size:15px;color:var(--cream)}
+  .hint{font-size:12px;color:var(--muted);margin-top:2px}
+  .val{display:flex;align-items:baseline;gap:4px}
+  .val input{width:92px;text-align:right;background:transparent;border:0;border-bottom:1.5px solid var(--gold2);color:var(--gold);
+    font-family:var(--serif);font-weight:700;font-size:26px;padding:2px 2px;outline:none;-moz-appearance:textfield}
+  .val input::-webkit-outer-spin-button,.val input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  .unit{color:var(--muted);font-size:14px}
+  input[type=range]{width:100%;margin:12px 0 0;-webkit-appearance:none;appearance:none;height:4px;border-radius:4px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--gold);border:3px solid var(--bg);box-shadow:0 0 0 1px var(--gold2)}
+  input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+
+  .result{margin-top:24px;text-align:center}
+  .k{font-size:14px;color:var(--muted);letter-spacing:.08em}
+  .big{font-family:var(--serif);font-weight:700;color:var(--gold);font-size:56px;line-height:1.15;margin:6px 0 2px;letter-spacing:.01em}
+  .big small{font-size:24px;color:var(--cream);margin-left:4px}
+  .keep{margin-top:14px}
+  .keep .big{font-size:40px;color:var(--cream)}
+  .keep .big small{font-size:20px}
+  .sub{font-size:14px;color:var(--muted);line-height:1.7}
+  .sub b{color:var(--cream);font-weight:600}
+  .sub .hl{color:var(--gold);font-weight:600}
+
+  .trail{margin:16px -6px 0}
+  .trail svg{width:100%;height:auto;display:block}
+  .legend{display:flex;justify-content:center;gap:16px;font-size:12px;color:var(--muted);margin-top:4px}
+  .legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+  .stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .stat{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:14px;padding:12px 12px 10px;text-align:left}
+  .stat .t{font-size:12px;color:var(--muted)}
+  .stat .n{font-family:var(--serif);font-weight:700;font-size:22px;color:var(--cream);margin-top:4px}
+  .stat .n.g{color:var(--gold)}
+  .stat .d{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+  .quote{margin:30px 6px 0;padding:18px 0 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:17px;line-height:1.9;color:var(--cream);text-align:center}
+  .quote .hl{color:var(--gold)}
+  .btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:22px;padding:15px 18px;border:0;border-radius:999px;
+    background:var(--gold);color:var(--ink);font-weight:700;font-size:16px;font-family:var(--sans);cursor:pointer}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--gold);border:1.5px solid var(--gold2);margin-top:10px}
+  .fine{margin-top:26px;font-size:12px;line-height:1.8;color:var(--muted);text-align:center}
+  .fine a{color:var(--gold2);text-decoration:none}
+  .toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--cream);color:var(--ink);padding:10px 16px;border-radius:999px;font-size:14px;opacity:0;transition:opacity .25s;pointer-events:none}
+  .toast.on{opacity:1}
+  .warn{color:var(--red);font-size:14px;margin-top:6px}
+
+  /* 下山篇 */
+  .down{margin-top:34px;text-align:left}
+  .down .eyebrow{text-align:left;margin:0 0 6px}
+  .down h2{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.35;margin:0 0 6px}
+  .down h2 em{font-style:normal;color:var(--gold)}
+  .down .lead{text-align:left;margin:0 0 14px}
+  .verdict{text-align:center;margin:22px 0 0}
+  .verdict .big{font-size:52px}
+  .verdict.bad .big{color:var(--red)}
+  .note{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:12px}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">步行筆記｜一輩子薪水試算</div>
+  <h1>你這輩子<br>會賺<em>多少</em>？</h1>
+  <p class="lead">25 歲那年，我用 Excel 算出了自己的一輩子。<br>換你算算看，30 秒就好。</p>
+
+  <section class="card" aria-label="上山篇輸入">
+    <div class="field">
+      <div class="row"><label for="age">現在幾歲</label>
+        <div class="val"><input id="age" type="number" inputmode="numeric" min="16" max="80" value="30"><span class="unit">歲</span></div></div>
+      <input type="range" id="age_r" min="18" max="70" value="30" aria-label="現在幾歲">
+    </div>
+    <div class="field">
+      <div class="row"><div><label for="sal">現在年薪</label><div class="hint">含年終、獎金，稅前</div></div>
+        <div class="val"><input id="sal" type="number" inputmode="decimal" min="0" step="1" value="60"><span class="unit">萬</span></div></div>
+      <input type="range" id="sal_r" min="20" max="300" step="1" value="60" aria-label="現在年薪">
+    </div>
+    <div class="field">
+      <div class="row"><div><label for="g">平均每年調薪</label><div class="hint">好幾年沒調也算進去，取平均</div></div>
+        <div class="val"><input id="g" type="number" inputmode="decimal" min="-5" max="20" step="0.5" value="3"><span class="unit">%</span></div></div>
+      <input type="range" id="g_r" min="0" max="10" step="0.5" value="3" aria-label="平均每年調薪">
+    </div>
+    <div class="field">
+      <div class="row"><label for="ret">打算幾歲退休</label>
+        <div class="val"><input id="ret" type="number" inputmode="numeric" min="30" max="85" value="65"><span class="unit">歲</span></div></div>
+      <input type="range" id="ret_r" min="40" max="80" value="65" aria-label="打算幾歲退休">
+    </div>
+    <div class="field">
+      <div class="row"><div><label for="save">每個月大概存多少</label><div class="hint">扣掉所有開銷後，真正累積的資產</div></div>
+        <div class="val"><input id="save" type="number" inputmode="decimal" min="0" step="0.5" value="1"><span class="unit">萬</span></div></div>
+      <input type="range" id="save_r" min="0" max="10" step="0.5" value="1" aria-label="每個月大概存多少">
+    </div>
+  </section>
+
+  <section class="result" aria-live="polite">
+    <div class="k">照這條路走下去，你會經手</div>
+    <div class="big"><span id="total">0</span><small>萬</small></div>
+    <div class="sub" id="subline"></div>
+    <div class="warn" id="warn" hidden></div>
+
+    <div class="keep">
+      <div class="k">退休那天，留在你身上的</div>
+      <div class="big"><span id="kept">0</span><small>萬</small></div>
+      <div class="sub" id="keepline"></div>
+    </div>
+
+    <div class="trail"><svg id="chart" viewBox="0 0 360 210" role="img" aria-label="經手的錢與留下的錢"></svg></div>
+    <div class="legend"><span><i style="background:#3D5A43"></i>經手的錢</span><span><i style="background:#E7C984"></i>留下的錢</span></div>
+
+    <div class="stats">
+      <div class="stat"><div class="t">存款換成今天的錢</div><div class="n g" id="keptReal">0 萬</div><div class="d">每年通膨 3%，錢會變薄</div></div>
+      <div class="stat"><div class="t">平均每天</div><div class="n" id="perday">0 元</div><div class="d" id="perdayd">經手 0 元</div></div>
+      <div class="stat"><div class="t">調薪多 1%</div><div class="n" id="plus1">+0 萬</div><div class="d">一輩子多經手這麼多</div></div>
+      <div class="stat"><div class="t">每月多存 5,000 元</div><div class="n" id="plusSave">+0 萬</div><div class="d">退休那天多留這麼多</div></div>
+    </div>
+
+    <section class="down" id="down" hidden>
+      <div class="eyebrow">下山篇</div>
+      <h2>插完旗之後，<br>這筆錢要陪你走<em>多遠</em>？</h2>
+      <p class="lead">上山一路在存，下山一路在花。<br>再填三格，看看你的錢撐到幾歲。</p>
+      <div class="card">
+        <div class="field">
+          <div class="row"><div><label for="spend">退休後每個月要花</label><div class="hint">用今天的物價想就好</div></div>
+            <div class="val"><input id="spend" type="number" inputmode="decimal" min="0" step="0.5" value="4"><span class="unit">萬</span></div></div>
+          <input type="range" id="spend_r" min="1" max="15" step="0.5" value="4" aria-label="退休後每個月要花">
+        </div>
+        <div class="field">
+          <div class="row"><div><label for="pen">勞保＋勞退每月可領</label><div class="hint">選填，不知道就填 0</div></div>
+            <div class="val"><input id="pen" type="number" inputmode="decimal" min="0" step="0.5" value="0"><span class="unit">萬</span></div></div>
+          <input type="range" id="pen_r" min="0" max="8" step="0.5" value="0" aria-label="勞保加勞退每月可領">
+        </div>
+        <div class="field">
+          <div class="row"><div><label for="life">預計活到幾歲</label><div class="hint">寧可抓長一點</div></div>
+            <div class="val"><input id="life" type="number" inputmode="numeric" min="50" max="110" value="85"><span class="unit">歲</span></div></div>
+          <input type="range" id="life_r" min="70" max="100" value="85" aria-label="預計活到幾歲">
+        </div>
+      </div>
+
+      <div class="verdict" id="verdict" aria-live="polite">
+        <div class="k" id="v_k">你的錢會在</div>
+        <div class="big"><span id="v_age">0</span><small>歲</small></div>
+        <div class="sub" id="v_sub"></div>
+      </div>
+      <div class="trail"><svg id="chart2" viewBox="0 0 360 210" role="img" aria-label="存款從上山到下山的山形圖"></svg></div>
+      <p class="note">以上都換成今天的錢來看。假設存款的投資報酬剛好打平通膨，退休後的花費也跟著物價調整。只是粗估。</p>
+    </section>
+
+    <button class="btn" id="share">存成圖片，分享到限動</button>
+    <button class="btn ghost" id="copy">複製網址給朋友算</button>
+  </section>
+
+  <div class="quote">
+    算得出來，其實很安心。<br>
+    但算得出來，也代表<span class="hl">它不會再多了</span>。
+  </div>
+
+  <p class="fine">
+    所有計算都在你的手機上完成，不會上傳或保存任何資料。<br>
+    本頁僅為粗略試算：假設調薪幅度固定、存款隨薪水等比例增加、投資報酬打平通膨（3%）。實際狀況因人而異，不構成任何財務建議。<br><br>
+    高敬｜步行筆記　<a href="https://www.instagram.com/kaoching113/" target="_blank" rel="noopener">@kaoching113</a>
+  </p>
+</main>
+<div class="toast" id="toast"></div>
+
+<script>
+(() => {
+  // 下山篇：第 2 支影片發布時改成 true；網址加 ?down=1 可先預覽
+  const DOWNHILL_ON = false;
+  const INF = 0.03;            // 通膨，也當作存款的投資報酬（打平通膨）
+  const $ = id => document.getElementById(id);
+  const DOWN = DOWNHILL_ON || new URLSearchParams(location.search).get("down") === "1";
+  if (DOWN) $("down").hidden = false;
+  const pairs = [["age","age_r"],["sal","sal_r"],["g","g_r"],["ret","ret_r"],["save","save_r"],["spend","spend_r"],["pen","pen_r"],["life","life_r"]];
+  const fmt = n => Math.round(n).toLocaleString("zh-TW");
+  const num = id => +$(id).value || 0;
+
+  // 上山：逐年累積。經手＝名目薪水加總；存款年底存入、隨薪水等比例成長、報酬＝通膨
+  function climb(age, sal, g, ret, save){
+    const n = Math.max(0, Math.round(ret - age));
+    let tot = 0, bal = 0, s = sal, d = save * 12;
+    const pts = [{age, cum: 0, bal: 0, real: 0}];
+    for (let k = 0; k < n; k++){
+      tot += s; bal = bal * (1 + INF) + d;
+      pts.push({age: age + k + 1, cum: tot, bal, real: bal / Math.pow(1 + INF, k + 1)});
+      s *= (1 + g); d *= (1 + g);
+    }
+    return {n, tot, kept: bal, keptReal: n ? bal / Math.pow(1 + INF, n) : 0, pts};
+  }
+
+  function read(){
+    return {age: num("age"), sal: Math.max(0, num("sal")), g: num("g") / 100, ret: num("ret"), save: Math.max(0, num("save"))};
+  }
+
+  const anims = {};
+  function countTo(id, v){
+    cancelAnimationFrame(anims[id]);
+    const el = $(id), from = +(el.dataset.v || 0), t0 = performance.now(), D = 450;
+    const step = t => {
+      const p = Math.min(1, (t - t0) / D), e = 1 - Math.pow(1 - p, 3), x = from + (v - from) * e;
+      el.textContent = fmt(x); el.dataset.v = x;
+      if (p < 1) anims[id] = requestAnimationFrame(step);
+    };
+    anims[id] = requestAnimationFrame(step);
+  }
+
+  const W = 360, H = 210, L = 14, R = 14, T = 36, B = 30;
+
+  // 上山篇圖：經手（綠色大山）與留下（金色小山）
+  function chartUp(r, v){
+    const svg = $("chart");
+    if (!r.n){ svg.innerHTML = ""; return; }
+    const x = a => L + (a - v.age) / (v.ret - v.age) * (W - L - R), y = val => H - B - val / r.tot * (H - T - B);
+    const path = key => r.pts.map((p,i) => (i ? "L" : "M") + x(p.age).toFixed(1) + " " + y(p[key]).toFixed(1)).join(" ");
+    const area = key => path(key) + ` L ${x(v.ret).toFixed(1)} ${H-B} L ${x(v.age).toFixed(1)} ${H-B} Z`;
+    let ticks = "";
+    for (let a = Math.ceil((v.age + 1) / 10) * 10; a < v.ret - 6; a += 10)
+      ticks += `<text x="${x(a)}" y="${H-B+16}" fill="#A9B3A6" font-size="11" text-anchor="middle">${a} 歲</text>`;
+    const sx = x(v.ret), sy = y(r.tot), ky = y(r.kept);
+    svg.innerHTML = `
+      <defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D5A43"/><stop offset="1" stop-color="#16241B"/></linearGradient>
+      <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C984" stop-opacity=".85"/><stop offset="1" stop-color="#C9A45C" stop-opacity=".35"/></linearGradient></defs>
+      <path d="M0 ${H-B} L60 130 L110 160 L170 105 L230 145 L290 90 L360 135 L360 ${H-B} Z" fill="#1A2B20" opacity=".7"/>
+      <path d="${area("cum")}" fill="url(#mt)"/>
+      <path d="${area("bal")}" fill="url(#gd)"/>
+      <path d="${path("cum")}" fill="none" stroke="#6E8F6F" stroke-width="1.5" stroke-dasharray="4 4"/>
+      ${ticks}
+      <circle cx="${x(v.age)}" cy="${H-B}" r="4.5" fill="#F0E9DC"/>
+      <text x="${x(v.age)}" y="${H-B+16}" fill="#F0E9DC" font-size="11">你在這裡</text>
+      <line x1="${sx}" y1="${sy}" x2="${sx}" y2="${sy-22}" stroke="#F0E9DC" stroke-width="1.5"/>
+      <path d="M${sx} ${sy-22} L${sx-16} ${sy-16} L${sx} ${sy-11} Z" fill="#6E8F6F"/>
+      <text x="${sx-20}" y="${sy-12}" fill="#A9B3A6" font-size="11" text-anchor="end">經手 ${fmt(r.tot)} 萬</text>
+      <text x="${sx-6}" y="${Math.min(ky-6, H-B-6)}" fill="#E7C984" font-size="11" text-anchor="end">留下 ${fmt(r.kept)} 萬</text>
+      <text x="${sx-4}" y="${H-B+16}" fill="#E7C984" font-size="11" text-anchor="end">${v.ret} 歲退休</text>`;
+  }
+
+  // 下山篇：用今天的錢看存款從上山到下山，算出錢撐到幾歲
+  function descend(v, r){
+    const life = num("life"), spend = Math.max(0, num("spend")), pen = Math.max(0, num("pen"));
+    const net = Math.max(0, spend - pen) * 12;      // 每年要從存款拿出來的（今天的錢）
+    const R0 = r.keptReal;
+    const runOut = net > 0 ? Math.round(v.ret + R0 / net) : Infinity;   // 取整數歲，前後顯示一致
+    return {life, net, R0, runOut};
+  }
+
+  function chartDown(r, v, d){
+    const svg = $("chart2");
+    if (!r.n || d.life <= v.ret){ svg.innerHTML = ""; return; }
+    const end = d.life;
+    const x = a => L + (a - v.age) / (end - v.age) * (W - L - R);
+    const maxV = Math.max(r.keptReal, 1), y = val => H - B - Math.max(0, val) / maxV * (H - T - B);
+    const up = r.pts.map(p => [p.age, p.real]);
+    const stop = Math.min(d.runOut, end);
+    const downPts = [];
+    for (let a = v.ret + 1; a <= Math.floor(stop); a++) downPts.push([a, d.R0 - d.net * (a - v.ret)]);
+    if (stop > Math.floor(stop) || !downPts.length) downPts.push([stop, Math.max(0, d.R0 - d.net * (stop - v.ret))]);
+    const gold = [...up, ...downPts];
+    const line = gold.map((p,i) => (i ? "L" : "M") + x(p[0]).toFixed(1) + " " + y(p[1]).toFixed(1)).join(" ");
+    const area = line + ` L ${x(stop).toFixed(1)} ${H-B} L ${x(v.age).toFixed(1)} ${H-B} Z`;
+    const px = x(v.ret), py = y(r.keptReal);
+    let tail = "", mark = "";
+    if (d.runOut < end){
+      const zx = x(d.runOut);
+      tail = `<path d="M${zx} ${H-B} L${x(end)} ${H-B}" stroke="#E8957A" stroke-width="3" stroke-dasharray="5 4"/>
+        <line x1="${zx}" y1="${H-B}" x2="${zx}" y2="${H-B-26}" stroke="#F0E9DC" stroke-width="1.5"/>
+        <path d="M${zx} ${H-B-26} L${zx+16} ${H-B-20} L${zx} ${H-B-15} Z" fill="#E8957A"/>
+        <text x="${zx+4}" y="${H-B-32}" fill="#E8957A" font-size="11">${Math.floor(d.runOut)} 歲錢用完</text>
+        <text x="${x(end)}" y="${H-B+16}" fill="#E8957A" font-size="11" text-anchor="end">${end} 歲</text>`;
+    } else {
+      mark = `<text x="${x(end)}" y="${H-B+16}" fill="#E7C984" font-size="11" text-anchor="end">${end} 歲還有剩</text>`;
+    }
+    svg.innerHTML = `
+      <defs><linearGradient id="gd2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E7C984" stop-opacity=".8"/><stop offset="1" stop-color="#C9A45C" stop-opacity=".25"/></linearGradient></defs>
+      <path d="${area}" fill="url(#gd2)"/>
+      <path d="${line}" fill="none" stroke="#E7C984" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+      ${tail}${mark}
+      <circle cx="${x(v.age)}" cy="${H-B}" r="4.5" fill="#F0E9DC"/>
+      <text x="${x(v.age)}" y="${H-B+16}" fill="#F0E9DC" font-size="11">你在這裡</text>
+      <line x1="${px}" y1="${py}" x2="${px}" y2="${py-22}" stroke="#F0E9DC" stroke-width="1.5"/>
+      <path d="M${px} ${py-22} L${px+16} ${py-16} L${px} ${py-11} Z" fill="#E7C984"/>
+      <text x="${px}" y="${H-B+16}" fill="#A9B3A6" font-size="11" text-anchor="middle">${v.ret} 歲退休</text>`;
+  }
+
+  function renderDown(v, r){
+    if (!DOWN) return;
+    const box = $("verdict");
+    if (!r || !r.n){ $("v_k").textContent = "先把上面的數字填好"; $("v_age").textContent = "—"; $("v_sub").textContent = ""; $("chart2").innerHTML = ""; return; }
+    const d = descend(v, r);
+    if (d.life <= v.ret){ $("v_k").textContent = "預計活到的年紀要大於退休年齡"; $("v_age").textContent = "—"; $("v_sub").textContent = ""; $("chart2").innerHTML = ""; return; }
+    if (d.runOut < d.life){
+      box.classList.add("bad");
+      $("v_k").textContent = "你的錢會在";
+      $("v_age").textContent = Math.floor(d.runOut);
+      $("v_sub").innerHTML = `用完。但你預計活到 <b>${d.life} 歲</b><br>錢會比你先走 <span class="hl">${d.life - d.runOut} 年</span>`;
+    } else {
+      box.classList.remove("bad");
+      $("v_k").textContent = "你的錢撐得過";
+      $("v_age").textContent = d.life;
+      $("v_sub").innerHTML = d.net > 0
+        ? `可以撐到 <b>${Math.floor(d.runOut)} 歲</b>，比預計多 <span class="hl">${d.runOut - d.life} 年</span>`
+        : "勞保、勞退已經夠支應每月花費";
+    }
+    chartDown(r, v, d);
+    r.down = d;
+  }
+
+  function render(){
+    const v = read();
+    const warn = $("warn");
+    if (v.ret <= v.age){
+      warn.hidden = false; warn.textContent = "退休年齡要大於現在的年齡喔";
+      countTo("total", 0); countTo("kept", 0);
+      $("subline").textContent = ""; $("keepline").textContent = ""; $("chart").innerHTML = "";
+      ["keptReal","perday","plus1","plusSave"].forEach(k => $(k).textContent = "—"); $("perdayd").textContent = "";
+      window.__r = null; renderDown(v, null);
+      return;
+    }
+    warn.hidden = true;
+    const r = climb(v.age, v.sal, v.g, v.ret, v.save);
+    const rg = climb(v.age, v.sal, v.g + 0.01, v.ret, v.save);
+    const rs = climb(v.age, v.sal, v.g, v.ret, v.save + 0.5);
+    countTo("total", r.tot); countTo("kept", r.kept);
+    $("subline").innerHTML = `從 <b>${v.age} 歲</b>到 <b>${v.ret} 歲</b>，還有 <b>${r.n} 年</b>`;
+    const pct = v.sal ? v.save * 12 / v.sal * 100 : 0;   // 存下的比例＝每年存款÷年薪（兩者等比例成長）
+    $("keepline").innerHTML = v.save > 0
+      ? `經手的錢，你只存下 <span class="hl">${pct < 10 ? pct.toFixed(1) : pct.toFixed(0)}%</span>`
+      : "每個月都沒存，退休那天口袋是空的";
+    $("keptReal").textContent = fmt(r.keptReal) + " 萬";
+    const days = r.n * 365;
+    $("perday").textContent = "留 " + fmt(r.kept * 10000 / days) + " 元";
+    $("perdayd").textContent = "經手 " + fmt(r.tot * 10000 / days) + " 元";
+    $("plus1").textContent = "+" + fmt(rg.tot - r.tot) + " 萬";
+    $("plusSave").textContent = "+" + fmt(rs.kept - r.kept) + " 萬";
+    chartUp(r, v);
+    renderDown(v, r);
+    window.__r = {...v, ...r};
+  }
+
+  pairs.forEach(([a,b]) => {
+    $(a).addEventListener("input", () => { $(b).value = $(a).value; render(); });
+    $(b).addEventListener("input", () => { $(a).value = $(b).value; render(); });
+  });
+
+  const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); };
+  const url = () => location.origin + location.pathname;
+  const shortUrl = () => decodeURI(url()).replace(/^https?:\/\//,"").replace(/\/index\.html$|\/$/,"");
+
+  $("copy").addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url()); toast("網址已複製"); }
+    catch { prompt("複製這個網址：", url()); }
+  });
+
+  // 1080×1920 限動圖卡
+  async function storyImage(){
+    const r = window.__r; if (!r || !r.n) return null;
+    if (document.fonts) await document.fonts.ready;
+    const c = document.createElement("canvas"); c.width = 1080; c.height = 1920;
+    const g = c.getContext("2d");
+    const cs = getComputedStyle(document.documentElement);
+    const serif = cs.getPropertyValue("--serif"), sans = cs.getPropertyValue("--sans");
+    const bg = g.createLinearGradient(0,0,0,1920); bg.addColorStop(0,"#22382A"); bg.addColorStop(.55,"#0E1813"); bg.addColorStop(1,"#0B130F");
+    g.fillStyle = bg; g.fillRect(0,0,1080,1920);
+    const center = (txt, y, font, color) => { g.textAlign = "center"; g.font = font; g.fillStyle = color; g.fillText(txt, 540, y); };
+    const bigNum = (n, y, size, color) => {
+      g.font = `700 ${size}px ${serif}`; const w = g.measureText(n).width;
+      g.textAlign = "center"; g.fillStyle = color; g.fillText(n, 520, y);
+      g.textAlign = "left"; g.fillStyle = "#F0E9DC"; g.font = `700 ${Math.round(size*.37)}px ${serif}`; g.fillText("萬", 520 + w/2 + 12, y);
+    };
+    center("步 行 筆 記 ｜ 一 輩 子 薪 水 試 算", 300, `500 34px ${sans}`, "#C9A45C");
+    center("我這輩子會經手", 420, `700 64px ${serif}`, "#F0E9DC");
+    bigNum(fmt(r.tot), 600, 170, "#E7C984");
+    center("退休那天留在身上的", 720, `700 52px ${serif}`, "#A9B3A6");
+    bigNum(fmt(r.kept), 860, 120, "#F0E9DC");
+    // 山：經手＋留下
+    const L2 = 90, R2 = 990, T2 = 960, B2 = 1360;
+    const xa = a => L2 + (a - r.age) / (r.ret - r.age) * (R2 - L2), ya = v => B2 - v / r.tot * (B2 - T2);
+    const fillArea = (key, style) => { g.beginPath(); g.moveTo(xa(r.age), B2); r.pts.forEach(p => g.lineTo(xa(p.age), ya(p[key]))); g.lineTo(xa(r.ret), B2); g.closePath(); g.fillStyle = style; g.fill(); };
+    const mg = g.createLinearGradient(0,T2,0,B2); mg.addColorStop(0,"#3D5A43"); mg.addColorStop(1,"#16241B");
+    fillArea("cum", mg);
+    const gg = g.createLinearGradient(0,T2,0,B2); gg.addColorStop(0,"rgba(231,201,132,.9)"); gg.addColorStop(1,"rgba(201,164,92,.4)");
+    fillArea("bal", gg);
+    g.fillStyle = "#F0E9DC"; g.beginPath(); g.arc(xa(r.age), B2, 12, 0, Math.PI*2); g.fill();
+    g.font = `400 34px ${sans}`; g.textAlign = "left"; g.fillText("我在這裡", xa(r.age), B2 + 56);
+    g.textAlign = "right"; g.fillStyle = "#E7C984"; g.fillText(`${r.ret} 歲退休`, R2, B2 + 56);
+    let y = 1520;
+    if (r.down && r.down.runOut < r.down.life){
+      center(`我的錢會在 ${Math.floor(r.down.runOut)} 歲用完`, y, `700 56px ${serif}`, "#E8957A"); y += 80;
+    } else if (r.down){
+      center(`我的錢撐得過 ${r.down.life} 歲`, y, `700 56px ${serif}`, "#E7C984"); y += 80;
+    } else {
+      const pct = r.sal ? r.save * 12 / r.sal * 100 : 0;
+      center(`經手的錢，我只存下 ${pct < 10 ? pct.toFixed(1) : pct.toFixed(0)}%`, y, `700 50px ${serif}`, "#E7C984"); y += 80;
+    }
+    center("你的呢？", y, `700 46px ${serif}`, "#F0E9DC");
+    center(shortUrl(), y + 60, `400 32px ${sans}`, "#C9A45C");
+    return new Promise(res => c.toBlob(res, "image/png"));
+  }
+  window.__storyImage = storyImage;
+
+  $("share").addEventListener("click", async () => {
+    const blob = await storyImage(); if (!blob){ toast("先把數字填好喔"); return; }
+    const file = new File([blob], "我的一輩子薪水.png", {type: "image/png"});
+    if (navigator.canShare && navigator.canShare({files: [file]})){
+      try { await navigator.share({files: [file]}); return; } catch (e) { if (e.name === "AbortError") return; }
+    }
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = file.name; a.click();
+    toast("圖片已下載");
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
