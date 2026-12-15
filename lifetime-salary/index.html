@@ -242,8 +242,10 @@
     const path = key => r.pts.map((p,i) => (i ? "L" : "M") + x(p.age).toFixed(1) + " " + y(p[key]).toFixed(1)).join(" ");
     const area = key => path(key) + ` L ${x(v.ret).toFixed(1)} ${H-B} L ${x(v.age).toFixed(1)} ${H-B} Z`;
     let ticks = "";
-    for (let a = Math.ceil((v.age + 1) / 10) * 10; a < v.ret - 6; a += 10)
+    for (let a = Math.ceil((v.age + 1) / 10) * 10; a < v.ret; a += 10){
+      if (x(a) - x(v.age) < 70 || x(v.ret) - x(a) < 80) continue;   // 太靠近「你在這裡」或「退休」就不標，避免文字重疊
       ticks += `<text x="${x(a)}" y="${H-B+16}" fill="#A9B3A6" font-size="11" text-anchor="middle">${a} 歲</text>`;
+    }
     const sx = x(v.ret), sy = y(r.tot), ky = y(r.kept);
     svg.innerHTML = `
       <defs><linearGradient id="mt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D5A43"/><stop offset="1" stop-color="#16241B"/></linearGradient>
