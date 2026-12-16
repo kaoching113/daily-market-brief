@@ -101,8 +101,8 @@
     </div>
     <div class="field">
       <div class="row"><div><label for="sal">現在年薪</label><div class="hint">含年終、獎金，稅前</div></div>
-        <div class="val"><input id="sal" type="number" inputmode="decimal" min="0" step="1" value="60"><span class="unit">萬</span></div></div>
-      <input type="range" id="sal_r" min="20" max="300" step="1" value="60" aria-label="現在年薪">
+        <div class="val"><input id="sal" type="number" inputmode="decimal" min="0" max="500" step="1" value="60"><span class="unit">萬</span></div></div>
+      <input type="range" id="sal_r" min="20" max="500" step="1" value="60" aria-label="現在年薪">
     </div>
     <div class="field">
       <div class="row"><div><label for="g">平均每年調薪</label><div class="hint">好幾年沒調也算進去，取平均</div></div>
@@ -217,7 +217,7 @@
   }
 
   function read(){
-    return {age: num("age"), sal: Math.max(0, num("sal")), g: num("g") / 100, ret: num("ret"), save: Math.max(0, num("save"))};
+    return {age: num("age"), sal: Math.min(500, Math.max(0, num("sal"))), g: num("g") / 100, ret: num("ret"), save: Math.max(0, num("save"))};
   }
 
   const anims = {};
@@ -369,6 +369,11 @@
   pairs.forEach(([a,b]) => {
     $(a).addEventListener("input", () => { $(b).value = $(a).value; render(); });
     $(b).addEventListener("input", () => { $(a).value = $(b).value; render(); });
+    // 打字超過上限：離開欄位時改回上限，畫面上的數字才會跟計算一致（年薪上限 500 萬）
+    $(a).addEventListener("change", () => {
+      const mx = $(a).getAttribute("max");
+      if (mx !== null && +$(a).value > +mx){ $(a).value = mx; $(b).value = mx; render(); }
+    });
   });
 
   const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); };
