@@ -91,6 +91,12 @@
   .verdict{text-align:center;margin:22px 0 0}
   .verdict .big{font-size:52px}
   .verdict.bad .big{color:var(--red)}
+  .dm{margin-top:24px;padding:20px 18px 16px;border:1px solid var(--gold2);border-radius:18px;background:rgba(231,201,132,.06);text-align:center}
+  .dm-t{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.5;color:var(--cream)}
+  .dm-d{font-size:13px;color:var(--muted);line-height:1.7;margin:6px 0 0}
+  a.btn{box-sizing:border-box;text-decoration:none;margin-top:14px}
+  .dm-no{background:none;border:0;color:var(--muted);font-size:13px;margin-top:12px;padding:4px 8px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-family:var(--sans)}
+  .dm-tip{font-size:11.5px;color:var(--muted);opacity:.8;margin-top:4px}
   .note{font-size:12.5px;color:var(--muted);line-height:1.7;margin-top:12px}
 </style>
 </head>
@@ -190,6 +196,13 @@
       </div>
       <div class="trail"><svg id="chart2" viewBox="0 0 360 210" role="img" aria-label="存款從上山到下山的山形圖"></svg></div>
       <p class="note">以上都換成今天的錢來看。假設存款的投資報酬剛好打平通膨，退休後的花費也跟著物價調整。只是粗估。</p>
+      <div class="dm" id="dm" hidden>
+        <div class="dm-t">想知道怎麼讓這筆錢<br>撐過下山的路？</div>
+        <p class="dm-d">把你的結果私訊給我，我看完會回你。<br>不想聊也沒關係。</p>
+        <a class="btn" id="dmGo" href="https://ig.me/m/kaoching113" target="_blank" rel="noopener">複製我的結果，私訊高敬</a>
+        <div class="dm-tip">按下後結果會自動複製，到 IG 私訊貼上送出就好</div>
+        <button class="dm-no" id="dmNo" type="button">先不用，謝謝</button>
+      </div>
     </section>
 
     <button class="btn" id="share">存成圖片，分享到限動</button>
@@ -331,9 +344,11 @@
       <text x="${px}" y="${H-B+16}" fill="#A9B3A6" font-size="11" text-anchor="middle">${v.ret} 歲退休</text>`;
   }
 
+  let dmMsg = "", dmClosed = false;
   function renderDown(v, r){
     if (!DOWN) return;
     $("sumAge").textContent = v.ret;
+    dmMsg = ""; $("dm").hidden = true;
     const box = $("verdict");
     if (!r || !r.n){ $("v_k").textContent = "先把上面的數字填好"; $("v_age").textContent = "—"; $("v_sub").textContent = ""; $("chart2").innerHTML = ""; return; }
     const d = descend(v, r);
@@ -353,6 +368,14 @@
     }
     chartDown(r, v, d);
     r.down = d;
+    const spend = Math.max(0, num("spend")), pen = Math.max(0, num("pen"));
+    dmMsg = `你好，我剛做完一輩子薪水試算：\n`
+      + `現在 ${v.age} 歲，每月存 ${v.save} 萬，打算 ${v.ret} 歲退休；\n`
+      + `退休後每月花 ${spend} 萬，勞保勞退每月 ${pen} 萬，預計活到 ${d.life} 歲。\n`
+      + (d.runOut < d.life
+        ? `結果錢在 ${Math.floor(d.runOut)} 歲就用完，比我先走 ${d.life - d.runOut} 年。想聊聊怎麼讓它撐久一點。`
+        : `結果撐得過 ${d.life} 歲。想聊聊還有什麼要注意的。`);
+    $("dm").hidden = dmClosed;
   }
 
   function render(){
@@ -405,6 +428,20 @@
   const toast = m => { const t = $("toast"); t.textContent = m; t.classList.add("on"); setTimeout(() => t.classList.remove("on"), 1800); };
   const url = () => location.origin + location.pathname;
   const shortUrl = () => decodeURI(url()).replace(/^https?:\/\//,"").replace(/\/index\.html$|\/$/,"");
+
+  // 試算後的選擇性互動：複製結果 → 開 IG 私訊；網頁本身不傳送、不保存任何資料
+  const copyText = t => {
+    if (navigator.clipboard && window.isSecureContext) return navigator.clipboard.writeText(t);
+    const ta = document.createElement("textarea"); ta.value = t; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.opacity = "0"; document.body.appendChild(ta); ta.select();
+    const ok = document.execCommand("copy"); ta.remove();
+    return ok ? Promise.resolve() : Promise.reject();
+  };
+  $("dmGo").addEventListener("click", e => {
+    if (!dmMsg){ e.preventDefault(); toast("先把數字填好喔"); return; }
+    copyText(dmMsg).then(() => toast("結果已複製，到私訊貼上就好"), () => {});
+  });
+  $("dmNo").addEventListener("click", () => { dmClosed = true; $("dm").hidden = true; });
 
   $("copy").addEventListener("click", async () => {
     try { await navigator.clipboard.writeText(url()); toast("網址已複製"); }
