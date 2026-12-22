@@ -121,7 +121,7 @@ def translate_url(url):
 
 def format_commentary(text):
     text = text.replace("事實：", "<strong>事實：</strong>", 1)
-    return re.sub(r"\s*我的解讀：", "<br><strong>我的解讀：</strong>", text, count=1)
+    return re.sub(r"\s*(?:我的)?解讀：", "<br><strong>解讀：</strong>", text, count=1)
 
 def render_news_item(item, uid):
     lang = item.get("lang", "zh")
