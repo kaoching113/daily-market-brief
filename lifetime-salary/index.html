@@ -77,11 +77,17 @@
   .warn{color:var(--red);font-size:14px;margin-top:6px}
 
   /* 下山篇 */
-  .down{margin-top:34px;text-align:left}
-  .down .eyebrow{text-align:left;margin:0 0 6px}
-  .down h2{font-family:var(--serif);font-weight:700;font-size:26px;line-height:1.35;margin:0 0 6px}
+  .down{margin-top:44px;text-align:left}
+  .summit{text-align:center;margin:0 -6px 26px}
+  .summit svg{width:100%;height:auto;display:block;overflow:visible}
+  .summit .cap{font-size:14px;letter-spacing:.14em;color:var(--gold);margin-top:8px}
+  .summit .cap b{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:.04em}
+  .downhead{display:flex;align-items:center;gap:12px;margin:0 0 12px}
+  .downhead .ttl{font-family:var(--serif);font-weight:700;font-size:46px;line-height:1;color:var(--cream);letter-spacing:.08em}
+  .downhead .tag{font-size:13px;font-weight:700;color:var(--ink);background:var(--gold);border-radius:999px;padding:5px 12px;letter-spacing:.1em;white-space:nowrap}
+  .down h2{font-family:var(--serif);font-weight:700;font-size:19px;line-height:1.5;margin:0 0 4px;color:var(--cream)}
   .down h2 em{font-style:normal;color:var(--gold)}
-  .down .lead{text-align:left;margin:0 0 14px}
+  .down .lead{text-align:left;font-size:13px;line-height:1.7;margin:0 0 16px}
   .verdict{text-align:center;margin:22px 0 0}
   .verdict .big{font-size:52px}
   .verdict.bad .big{color:var(--red)}
@@ -146,8 +152,18 @@
     </div>
 
     <section class="down" id="down" hidden>
-      <div class="eyebrow">下山篇</div>
-      <h2>插完旗之後，<br>這筆錢要陪你走<em>多遠</em>？</h2>
+      <div class="summit" aria-hidden="true">
+        <svg viewBox="0 0 360 64">
+          <path d="M0 58 L130 58 L180 22 L230 58 L360 58" fill="none" stroke="#C9A45C" stroke-width="1.5"/>
+          <path d="M180 22 L180 2" stroke="#E7C984" stroke-width="1.5"/>
+          <path d="M180 2 L198 7.5 L180 13 Z" fill="#E7C984"/>
+          <text x="62" y="50" text-anchor="middle" font-size="12" fill="#A9B3A6" letter-spacing="2">上山・存錢</text>
+          <text x="298" y="50" text-anchor="middle" font-size="12" fill="#E8957A" letter-spacing="2">下山・花錢</text>
+        </svg>
+        <div class="cap"><b id="sumAge">65</b> 歲插旗退休，開始下山</div>
+      </div>
+      <div class="downhead"><span class="ttl">下山篇</span><span class="tag">退休後</span></div>
+      <h2>插完旗之後，這筆錢要陪你走<em>多遠</em>？</h2>
       <p class="lead">上山一路在存，下山一路在花。<br>再填三格，看看你的錢撐到幾歲。</p>
       <div class="card">
         <div class="field">
@@ -317,6 +333,7 @@
 
   function renderDown(v, r){
     if (!DOWN) return;
+    $("sumAge").textContent = v.ret;
     const box = $("verdict");
     if (!r || !r.n){ $("v_k").textContent = "先把上面的數字填好"; $("v_age").textContent = "—"; $("v_sub").textContent = ""; $("chart2").innerHTML = ""; return; }
     const d = descend(v, r);
