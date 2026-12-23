@@ -225,7 +225,7 @@
 <script>
 (() => {
   // 下山篇：第 2 支影片發布時改成 true；網址加 ?down=1 可先預覽
-  const DOWNHILL_ON = false;
+  const DOWNHILL_ON = true;
   const INF = 0.03;            // 通膨，也當作存款的投資報酬（打平通膨）
   const $ = id => document.getElementById(id);
   const DOWN = DOWNHILL_ON || new URLSearchParams(location.search).get("down") === "1";
