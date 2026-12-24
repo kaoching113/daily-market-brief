@@ -1,18 +1,34 @@
 #!/usr/bin/env python3
 import json
+import sys
 from datetime import datetime, timezone, timedelta
-from market_data import ITEMS, yahoo_fetch
+from market_data import ITEMS, hourly_candles_by_day, local_day, yahoo_fetch
 
 def last_close_before_market_day(symbol, meta):
     data = yahoo_fetch(symbol, {"range": "10d", "interval": "1d"})
     result = data["chart"]["result"][0]
-    tz = timezone(timedelta(seconds=meta["gmtoffset"]))
-    day = lambda ts: datetime.fromtimestamp(ts, tz).date()
-    market_day = day(meta["regularMarketTime"])
+    market_day = local_day(meta["regularMarketTime"], meta)
     closes = result["indicators"]["quote"][0].get("close", [])
-    earlier = [c for ts, c in zip(result.get("timestamp", []), closes)
-               if c is not None and day(ts) < market_day]
-    return earlier[-1] if earlier else None
+    daily = {local_day(ts, meta): c for ts, c in zip(result.get("timestamp", []), closes)
+             if c is not None and local_day(ts, meta) < market_day}
+    try:
+        hourly = {d: k[3] for d, k in hourly_candles_by_day(symbol).items() if d < market_day}
+    except Exception as e:
+        print(f"{symbol}: 小時K抓取失敗，無法確認日K是否缺資料 ({e})", file=sys.stderr)
+        hourly = {}
+    if not hourly or (daily and max(daily) >= max(hourly)):
+        return daily[max(daily)] if daily else None
+
+    # 日K缺了前一交易日（2026-12-24 發生過）：改用小時K的最後價。
+    # 小時K不含收盤集合競價，會有幾點誤差；若 Yahoo 的昨收與它相近、
+    # 又不是更早某天的收盤，就是正式收盤價，優先採用。
+    close = hourly[max(hourly)]
+    official = meta.get("previousClose") or meta.get("chartPreviousClose")
+    if official and abs(official / close - 1) < 0.003 \
+            and all(abs(official - c) > 0.1 for c in daily.values()):
+        close = official
+    print(f"{symbol}: 日K缺 {max(hourly)}，昨收改用備援值 {close:.2f}", file=sys.stderr)
+    return close
 
 def fetch_one(symbol):
     data = yahoo_fetch(symbol)
