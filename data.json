@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26 12:02",
+  "updatedAt": "2026-12-27 07:04",
   "items": [
     {
       "group": "股市指數",
@@ -16,9 +16,9 @@
       "name": "中國A50",
       "symbol": "XIN9.FGI",
       "price": 12683.35,
-      "previousClose": 12742.23,
-      "change": -58.8799999999992,
-      "changePercent": -0.4620855219219807,
+      "previousClose": 12742.2,
+      "change": -58.850000000000364,
+      "changePercent": -0.46185117169719797,
       "currency": "CNY"
     },
     {
@@ -75,10 +75,10 @@
       "group": "商品",
       "name": "輕原油",
       "symbol": "CL=F",
-      "price": 80.93,
+      "price": 80.63,
       "previousClose": 80.93,
-      "change": 0.0,
-      "changePercent": 0.0,
+      "change": -0.30000000000001137,
+      "changePercent": -0.37069072037564726,
       "currency": "USD"
     },
     {
@@ -105,20 +105,20 @@
       "group": "匯率",
       "name": "人民幣",
       "symbol": "CNYTWD=X",
-      "price": 4.9406,
+      "price": 4.944,
       "previousClose": 4.9422,
-      "change": -0.0015999999999998238,
-      "changePercent": -0.03237424628707507,
+      "change": 0.0018000000000002458,
+      "changePercent": 0.03642102707296843,
       "currency": "TWD"
     },
     {
       "group": "匯率",
       "name": "比特幣",
       "symbol": "BTC-USD",
-      "price": 48926.41,
+      "price": 49300.57,
       "previousClose": 49857.883,
-      "change": -931.4729999999981,
-      "changePercent": -1.8682562193825962,
+      "change": -557.3130000000019,
+      "changePercent": -1.1178031766812118,
       "currency": "USD"
     }
   ]
