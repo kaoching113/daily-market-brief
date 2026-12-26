@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25 08:44",
+  "updatedAt": "2026-12-26 07:08",
   "items": [
     {
       "group": "股市指數",
@@ -15,10 +15,10 @@
       "group": "股市指數",
       "name": "中國A50",
       "symbol": "XIN9.FGI",
-      "price": 12699.18,
+      "price": 12683.35,
       "previousClose": 12742.23,
-      "change": -43.04999999999927,
-      "changePercent": -0.3378529503862297,
+      "change": -58.8799999999992,
+      "changePercent": -0.4620855219219807,
       "currency": "CNY"
     },
     {
@@ -85,40 +85,40 @@
       "group": "匯率",
       "name": "美元",
       "symbol": "TWD=X",
-      "price": 32.985,
+      "price": 32.983,
       "previousClose": 32.984,
-      "change": 0.0009999999999976694,
-      "changePercent": 0.003031772980832129,
+      "change": -0.0010000000000047748,
+      "changePercent": -0.0030317729808536707,
       "currency": "TWD"
     },
     {
       "group": "匯率",
       "name": "歐元",
       "symbol": "EURTWD=X",
-      "price": 35.351,
+      "price": 35.328,
       "previousClose": 35.352,
-      "change": -0.0009999999999976694,
-      "changePercent": -0.0028286942747161956,
+      "change": -0.023999999999993804,
+      "changePercent": -0.06788866259332939,
       "currency": "TWD"
     },
     {
       "group": "匯率",
       "name": "人民幣",
       "symbol": "CNYTWD=X",
-      "price": 4.946,
+      "price": 4.9406,
       "previousClose": 4.9422,
-      "change": 0.0038000000000000256,
-      "changePercent": 0.07688883493181226,
+      "change": -0.0015999999999998238,
+      "changePercent": -0.03237424628707507,
       "currency": "TWD"
     },
     {
       "group": "匯率",
       "name": "比特幣",
       "symbol": "BTC-USD",
-      "price": 49264.37,
+      "price": 50014.38,
       "previousClose": 49192.812,
-      "change": 71.55800000000454,
-      "changePercent": 0.14546434141639342,
+      "change": 821.5679999999993,
+      "changePercent": 1.6700976557306773,
       "currency": "USD"
     }
   ]
