@@ -32,6 +32,10 @@ def yahoo_fetch(symbol, params=None):
 def local_day(ts, meta):
     return datetime.fromtimestamp(ts, timezone(timedelta(seconds=meta["gmtoffset"]))).date()
 
+def is_missing(*prices):
+    """Yahoo 缺資料時會給 None，期貨清晨有時會給 0。"""
+    return any(not p for p in prices)
+
 def hourly_candles_by_day(symbol):
     """近 5 個交易日的小時K合併成日K {日期: (開, 高, 低, 收)}，供 Yahoo 日K缺資料時備援。"""
     result = yahoo_fetch(symbol, {"range": "5d", "interval": "1h"})["chart"]["result"][0]
@@ -39,7 +43,7 @@ def hourly_candles_by_day(symbol):
     days = {}
     for i, ts in enumerate(result.get("timestamp", [])):
         o, h, l, c = (quote[k][i] for k in ("open", "high", "low", "close"))
-        if None in (o, h, l, c):
+        if is_missing(o, h, l, c):
             continue
         day = local_day(ts, result["meta"])
         if day in days:
