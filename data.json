@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01 07:04",
+  "updatedAt": "2027-01-02 07:05",
   "items": [
     {
       "group": "股市指數",
@@ -86,9 +86,9 @@
       "name": "美元",
       "symbol": "TWD=X",
       "price": 33.114,
-      "previousClose": 33.053,
-      "change": 0.06099999999999994,
-      "changePercent": 0.18455208301818277,
+      "previousClose": 33.114,
+      "change": 0.0,
+      "changePercent": 0.0,
       "currency": "TWD"
     },
     {
@@ -96,29 +96,29 @@
       "name": "歐元",
       "symbol": "EURTWD=X",
       "price": 34.949,
-      "previousClose": 35.077,
-      "change": -0.1280000000000001,
-      "changePercent": -0.36491148045728006,
+      "previousClose": 34.949,
+      "change": 0.0,
+      "changePercent": 0.0,
       "currency": "TWD"
     },
     {
       "group": "匯率",
       "name": "人民幣",
       "symbol": "CNYTWD=X",
-      "price": 4.9733,
-      "previousClose": 4.9644,
-      "change": 0.008899999999999686,
-      "changePercent": 0.17927644831197495,
+      "price": 4.9747,
+      "previousClose": 4.9733,
+      "change": 0.00140000000000029,
+      "changePercent": 0.02815032272334848,
       "currency": "TWD"
     },
     {
       "group": "匯率",
       "name": "比特幣",
       "symbol": "BTC-USD",
-      "price": 49393.31,
-      "previousClose": 49941.16,
-      "change": -547.8500000000058,
-      "changePercent": -1.0969909389369525,
+      "price": 47440.9,
+      "previousClose": 49322.438,
+      "change": -1881.5380000000005,
+      "changePercent": -3.814770875681369,
       "currency": "USD"
     }
   ]
